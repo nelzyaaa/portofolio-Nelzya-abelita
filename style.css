@@ -1,0 +1,406 @@
+/* style.css (Navy Pink - Tampilan Rapi dan Menarik) */
+
+:root {
+    /* Palet Warna */
+    --color-navy-dark: #7da1bf;         /* Navy Gelap - Dominan Background */
+    --color-pink-light: #FCE4EC;        /* Pink Sangat Pucat - Teks Utama */
+    --color-pink-accent: #e04478;       /* Medium Pink - Aksen Kuat/CTA */
+    --color-pink-soft: #FFC1CC;         /* Light Pink - Aksen Halus */
+    
+    --color-navbar-bg: rgba(91, 119, 247, 0.95); /* Navy transparan */
+
+    /* Font Estetik */
+    --font-heading: 'Lora', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* --- Pengaturan Global & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    /* Latar Belakang Utama: Navy Gelap */
+    background-color: var(--color-navy-dark); 
+    /* Teks Utama: Pink Sangat Pucat */
+    color: var(--color-pink-light); 
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-pink-light); /* Judul berwarna Pink Pucat */
+    margin-bottom: 0.5em;
+    text-transform: capitalize;
+}
+
+section {
+    padding: 6rem 5%;
+    min-height: 100vh;
+}
+
+/* --- NAVBAR Styling (Rapi dan Fixed) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--color-navbar-bg); 
+    /* Garis bawah tipis sebagai pemisah */
+    border-bottom: 1px solid rgba(240, 98, 146, 0.3); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Bayangan kuat untuk kontras */
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-pink-accent); /* Logo menonjol dengan Pink Kuat */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--color-pink-light); /* Teks navbar Pink Pucat */
+    padding: 0.5rem 1rem;
+    display: flex; 
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: var(--color-pink-accent); /* Aksen Pink Kuat saat hover */
+}
+
+/* Styling Ikon Profil di Navbar */
+.profile-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 8px;
+    border: 2px solid var(--color-pink-soft); /* Border Light Pink */
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.profile-link-item a:hover .profile-icon {
+    transform: scale(1.1);
+    border-color: var(--color-pink-accent); /* Border Pink Kuat saat hover */
+}
+
+/* --- HOME/HERO Section --- */
+.hero {
+    background: linear-gradient(135deg, #f7f7f7, #e3f2fd);
+    text-align: center;
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-image img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #2196f3;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.05);
+}
+
+.hero-text h1 {
+    font-size: 2rem;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.cta-button {
+    background-color: #2196f3;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #0d47a1;
+    transform: translateY(-3px);
+}
+
+.hero {
+    /* Menambahkan properti Flexbox untuk centering */
+    display: flex; 
+    flex-direction: column; /* Mengatur konten menjadi kolom (vertikal) */
+    justify-content: center; /* Menengahkan konten secara Vertikal */
+    align-items: center; /* Menengahkan konten secara Horizontal */
+    text-align: center; /* Memastikan teks di dalam konten juga rata tengah */
+
+    /* Atur properti visual lainnya: */
+    background-image: url('hero-bg.jpg'); /* Ganti dengan gambar Anda */
+    background-size: cover;
+    background-position: center;
+    background-color: var(--color-navy-dark); /* Sebagai fallback jika gambar tidak ada */
+    color: var(--color-pink-light); 
+    min-height: 100vh; /* Sangat penting: Memastikan section setinggi viewport */
+    padding-top: 0; /* Hapus padding-top agar tidak terdorong ke bawah oleh navbar */
+}
+
+/* Biarkan styling h1, p, dan cta-button di dalamnya tetap sama */
+.hero h1 {
+    /* ... styling h1 ... */
+}
+/* ... */
+
+/* CTA Button (Tombol Aksi) */
+.cta-button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: 600;
+    
+    /* Warna yang sangat kontras: Navy di atas Pink Kuat */
+    color: var(--color-navy-dark); 
+    background-color: var(--color-pink-accent); 
+    border: 2px solid var(--color-pink-accent);
+    transition: background-color 0.3s, color 0.3s;
+    text-transform: uppercase;
+}
+
+.cta-button:hover {
+    background-color: transparent; /* Transparan */
+    color: var(--color-pink-accent); /* Teks Pink Kuat */
+    border-color: var(--color-pink-accent);
+}
+
+/* --- TENTANG SAYA Section (Profil Diri) --- */
+.about {
+    /* Buat section memenuhi tinggi layar dan posisinya di tengah */
+    display: flex;
+    justify-content: center; /* Tengah secara horizontal */
+    align-items: center;     /* Tengah secara vertikal */
+    min-height: 100vh;       /* Tinggi minimum = 1 layar penuh */
+    background-color: #0a1a3a; /* Misal warna navy */
+    padding: 2rem;
+}
+
+.profile-card {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    background-color: rgba(255, 193, 204, 0.1); /* Pink soft transparan */
+    padding: 3rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+.profile-card h2, .profile-card h3 {
+    color: var(--color-pink-accent); /* Judul di Tentang Saya Pink Kuat */
+}
+
+.profile-img-large {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+    /* Border tebal Pink Kuat */
+    border: 4px solid var(--color-pink-accent); 
+    box-shadow: 0 0 15px rgba(240, 98, 146, 0.6); /* Efek glow Pink */
+}
+
+/* --- GALERI Styling (Grid Rapih) --- */
+.gallery {
+    background-color: #0a1a3a; /* warna navy gelap elegan */
+    padding: 5rem 5%; /* memberi jarak agar tidak terlalu menempel tepi layar */
+    text-align: center;
+    color: var(--color-pink-light); /* teks tetap pink lembut agar kontras */
+}
+
+.gallery h2 {
+    margin-bottom: 3rem;
+    color: var(--color-pink-accent); /* judul galeri tetap menonjol */
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.photo-item {
+    overflow: hidden; 
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); /* efek bayangan agar foto terlihat mengapung */
+}
+
+.photo-item img {
+    width: 100%;
+    height: 350px; 
+    display: block;
+    object-fit: cover;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.photo-item img:hover {
+    transform: scale(1.08);
+    opacity: 0.8;
+    /* Efek outline Pink Kuat saat hover */
+    outline: 3px solid var(--color-pink-accent); 
+    outline-offset: -3px; 
+}
+
+
+/* --- SOSIAL MEDIA Styling --- */
+.social-media {
+    text-align: center;
+}
+
+.social-links a {
+    margin: 0 15px;
+    padding: 10px 25px;
+    text-decoration: none;
+    
+    /* Kontras: Pink Kuat sebagai border */
+    color: var(--color-pink-accent); 
+    border: 1px solid var(--color-pink-accent);
+    transition: background-color 0.3s, color 0.3s;
+    border-radius: 5px;
+}
+
+.social-links a:hover {
+    background-color: var(--color-pink-accent); 
+    color: var(--color-navy-dark); /* Teks Navy di atas background Pink */
+}
+
+/* --- FOOTER Styling --- */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--color-navy-dark); 
+    color: var(--color-pink-soft); 
+    border-top: 1px solid rgba(255, 193, 204, 0.2);
+}
+
+/* --- Media Queries (Responsif) --- */
+@media (max-width: 768px) {
+    /* ... (Kode responsif tetap sama dengan yang sebelumnya, hanya variabel warna yang berubah) ... */
+    .nav-links {
+        /* ... */
+        background-color: var(--color-navbar-bg);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    }
+    
+    .menu-toggle {
+        color: var(--color-pink-light);
+    }
+}
+
+/* --- Hamburger (umum) --- */
+.menu-toggle {
+  display: none;            /* tampilkan hanya di layar kecil lewat media query */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  gap: 5px;
+  z-index: 1100;           /* di atas navbar agar clickable */
+}
+
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: var(--color-pink-light);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* transform -> X saat aktif */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* --- MOBILE LAYOUT --- */
+@media (max-width: 768px) {
+
+  /* tampilkan tombol hamburger */
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* nav links tersembunyi secara default */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 64px; /* sesuaikan dengan tinggi navbar */
+    background-color: var(--color-navbar-bg);
+    padding: 0.5rem 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    z-index: 1050;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* tampilkan saat memiliki kelas active */
+  .nav-links.active {
+    display: flex;
+    animation: slideDown 0.28s ease forwards;
+  }
+
+  .nav-links li {
+    width: 100%;
+    padding: 0;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 12px 20px;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
